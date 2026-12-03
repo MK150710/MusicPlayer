@@ -1,14 +1,22 @@
 #include <Arduino.h>
+#include <SPI.h>
+#include <SD.h>
 
-void setup()
-{
+#define SD_CS 5
+
+void setup() {
     Serial.begin(115200);
     delay(1000);
-    Serial.println("ESP32 initialized successfully!");
+
+    Serial.println("--- SD TEST ---");
+
+    if (!SD.begin(SD_CS)) {
+        Serial.println("SD FAILED");
+        return;
+    }
+
+    Serial.println("SD SUCCESS!");
 }
 
-void loop()
-{
-    Serial.println("Hello from PlatformIO!");
-    delay(1000);
+void loop() {
 }
