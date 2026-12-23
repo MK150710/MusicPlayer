@@ -3,8 +3,6 @@
 #include <SD.h>
 #include <Audio.h>
 #include "songs.h"
-#include <algorithm>
-#include <random>
 
 #define SD_CS 5
 #define I2S_BCLK 26
