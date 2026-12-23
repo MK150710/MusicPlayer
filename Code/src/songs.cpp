@@ -1,4 +1,7 @@
 #include "songs.h"
+#include <SD.h>
+
+std::vector<String> songs;
 
 void scanSongs() {
 
@@ -20,8 +23,7 @@ void scanSongs() {
             String filename = file.name();
             filename.toLowerCase();
             if (filename.endsWith(".mp3")) {
-                Serial.print("[SONG] ");
-                Serial.println(file.name());
+                songs.push_back(file.name());
                 count++;
             }
         }
@@ -33,4 +35,9 @@ void scanSongs() {
     Serial.println(count);
 
     root.close();
+
+    std::random_device rd;     // AI help here :)
+    std::mt19937 rng(rd());    // AI help here :)
+
+    std::shuffle(songs.begin(), songs.end(), rng);
 }

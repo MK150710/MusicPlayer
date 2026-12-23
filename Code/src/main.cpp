@@ -3,6 +3,8 @@
 #include <SD.h>
 #include <Audio.h>
 #include "songs.h"
+#include <algorithm>
+#include <random>
 
 #define SD_CS 5
 #define I2S_BCLK 26
@@ -20,24 +22,20 @@ void setup() {
     Serial.begin(115200);
     delay(500);
 
-    Serial.println("Starting SD...");
-
     if (!SD.begin(SD_CS)) {
-        Serial.println("SD INITIALIZATION FAILED!");
         return;
     }
 
-    Serial.println("SD INITIALIZED!");
-
     scanSongs();
-
-    Serial.println("SCAN COMPLETE!");
-
     analogSetPinAttenuation(POT_PIN, ADC_11db);
 
     audio.setPinout(I2S_BCLK, I2S_LRC, I2S_DOUT);
     audio.setVolume(5);
-    audio.connecttoFS(SD, "/test.mp3");
+
+    if (songs.empty()) {
+        return;
+    }
+    audio.connecttoFS(SD, songs[0].c_str());
 }
 
 void loop() {
