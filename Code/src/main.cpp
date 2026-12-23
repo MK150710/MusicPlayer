@@ -2,6 +2,7 @@
 #include <SPI.h>
 #include <SD.h>
 #include <Audio.h>
+#include "songs.h"
 
 #define SD_CS 5
 #define I2S_BCLK 26
@@ -17,10 +18,20 @@ int vol;
 
 void setup() {
     Serial.begin(115200);
+    delay(500);
+
+    Serial.println("Starting SD...");
 
     if (!SD.begin(SD_CS)) {
+        Serial.println("SD INITIALIZATION FAILED!");
         return;
     }
+
+    Serial.println("SD INITIALIZED!");
+
+    scanSongs();
+
+    Serial.println("SCAN COMPLETE!");
 
     analogSetPinAttenuation(POT_PIN, ADC_11db);
 
